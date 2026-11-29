@@ -43,8 +43,11 @@ bool loadBuildingMap(const char* filename,char horizontalConn[NUM_FLOORS][ROOMS_
 
             char templine[256];
             int currentFloor = -1;
+            
             while(file.getline(templine,256))
-            {
+            { 
+                if (strchr(templine, '|') == nullptr)   
+                 continue; 
                 if(strstr(templine,"F1-R")!=nullptr || strstr(templine,"F2-R")!=nullptr || strstr(templine,"F3-R")!=nullptr || strstr(templine,"F4-R")!=nullptr || strstr(templine,"F5-R")!=nullptr)
                 {
                     for(int i=0;templine[i]!='\0';i++)
