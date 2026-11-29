@@ -55,7 +55,7 @@ cout<<"=========="<<endl;
 
 void clearScreen()
 {
-    cout<<"\n\n\n\n\n\n\n\n";
+    cout<<"\033[2J\033[H";
 }
 
 

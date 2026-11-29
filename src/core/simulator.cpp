@@ -307,6 +307,7 @@ void runSimulation(int &playerFloor, int &playerRoom,
 
     while (!checkEndConditions(energy, time, objectives))
     {
+        clearScreen();
         renderAsciiBuilding(playerFloor, playerRoom);
 
         renderDashboard(playerFloor, playerRoom, energy, time, score,
@@ -317,7 +318,7 @@ void runSimulation(int &playerFloor, int &playerRoom,
         renderRoomDetails(playerFloor, playerRoom, roomEntities,
                           entityCounts[playerFloor - 1][playerRoom - 1]);
 
-        int choice;
+        string choice;
         cout << "Enter your choice" << endl;
         cout << "1=Move" << endl;
         cout << "2=Inspect" << endl;
@@ -330,13 +331,13 @@ void runSimulation(int &playerFloor, int &playerRoom,
 
         cin >> choice;
 
-        if (choice < 1 || choice > 8)
+        if (choice!="1"&&choice!="2"&&choice!="3"&&choice!="4"&&choice!="5"&&choice!="6"&&choice!="7"&&choice!="8")
         {
             cout << "invalid choice" << endl;
             continue;
         }
 
-        if (choice == 1)
+        if (choice == "1")
         {
             int targetFloor, targetRoom;
             cout << "Enter target floor (1-5) and room (1-4)" << endl;
@@ -358,7 +359,7 @@ void runSimulation(int &playerFloor, int &playerRoom,
             }
         }
 
-        else if (choice == 2)
+        else if (choice == "2")
         {
             if (handleInspectCommand(playerFloor, playerRoom, energy, time, roomEntities, entityCounts[playerFloor - 1][playerRoom - 1], objectives, score))
             {
@@ -369,7 +370,7 @@ void runSimulation(int &playerFloor, int &playerRoom,
                 cout << "inspection failed" << endl;
         }
 
-        else if (choice == 3)
+        else if (choice == "3")
         {
             char itemsymbol;
             cout << "enter an item symbol" << endl;
@@ -382,7 +383,7 @@ void runSimulation(int &playerFloor, int &playerRoom,
                 cout << "item not collected" << endl;
         }
 
-        else if (choice == 4)
+        else if (choice == "4")
         {
             char itemsymbol;
             cout << "enter item symbol to use" << endl;
@@ -395,11 +396,12 @@ void runSimulation(int &playerFloor, int &playerRoom,
                 cout << "item could not be used" << endl;
         }
 
-        else if (choice == 5)
+        else if (choice == "5")
         {
 
             char code[4];
             cout << "enter cabinet code" << endl;
+            cin.width(4);
             cin >> code;
 
             if (handleUnlockCabinetCommand(code, playerFloor, playerRoom, objectives, score, roomEntities, entityCounts[playerFloor - 1][playerRoom - 1]))
@@ -409,7 +411,7 @@ void runSimulation(int &playerFloor, int &playerRoom,
                 cout << "cabinet not unlocked" << endl;
         }
 
-        else if (choice == 6)
+        else if (choice == "6")
         {
             if (saveGameStateToFile("./out/savegame.txt", playerFloor, playerRoom, energy, time, score, inventory, inventoryCount, objectives, emergencyTripsLeft, roomEntities, entityCounts))
 
@@ -419,7 +421,7 @@ void runSimulation(int &playerFloor, int &playerRoom,
                 cout << "game could not be saved" << endl;
         }
 
-        else if (choice == 7)
+        else if (choice == "7")
         {
             if (loadGameStateFromFile("./out/savegame.txt", playerFloor, playerRoom, energy, time, score, inventory, inventoryCount, objectives, emergencyTripsLeft, roomEntities, entityCounts))
                 cout << "game has loaded " << endl;
@@ -428,7 +430,7 @@ void runSimulation(int &playerFloor, int &playerRoom,
                 cout << "game could not be loaded" << endl;
         }
 
-        else if (choice == 8)
+        else if (choice == "8")
         {
             objectives[OBJ_MISSION_FAILED] = true;
             break;
