@@ -102,6 +102,8 @@ bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom, in
 
     if (itemSymbol != ENT_MASTER_KEY && itemSymbol != ENT_FUSE && itemSymbol != ENT_LIFT_PASS && itemSymbol != ENT_CAT_CARRIER && itemSymbol != ENT_CABINET_TRAIN_KEY && itemSymbol != ENT_ENERGY_PACK && itemSymbol != ENT_EMERGENCY_TOOLKIT && itemSymbol != ENT_OBSERVATION_TOKEN && itemSymbol != ENT_MEDICAL_KIT && itemSymbol != ENT_EMERGENCY_CARD)
         return false;
+    if(itemSymbol==ENT_CABINET_TRAIN_KEY && !objectives[OBJ_CABINET_UNLOCKED])
+        return false;
 
     int foundIndex = -1;
 
@@ -255,9 +257,24 @@ bool handleUnlockCabinetCommand(const char *code, int currentFloor, int currentR
 
     if (!verifyCabinetCode(code, objectives))
         return false;
+    
+    bool keyinroom = false;
+    for (int i = 0; i < entityCount; i++)
+    {
+        if (roomEntities[currentFloor - 1][currentRoom - 1][i] == ENT_CABINET_TRAIN_KEY)
+        {
+            keyinroom = true;
+        }
+    }
+    if(!keyinroom)
+        {
+            if(entityCount >= MAX_ENTITIES_PER_ROOM)
+                return false;
+            roomEntities[currentFloor - 1][currentRoom - 1][entityCount] = ENT_CABINET_TRAIN_KEY;
+            entityCount++;
 
-    if (entityCount >= MAX_ENTITIES_PER_ROOM)
-        return false;
+
+        }
 
     objectives[OBJ_CABINET_UNLOCKED] = true;
     applyScoreDelta(score, SCORE_CABINET_UNLOCK);
