@@ -196,25 +196,25 @@ bool loadInitialState(const char* filename,
         objectives[i]=false;
     }
 
-    char line[256];
-    while(file.getline(line, 256))
+    char templine[256];
+    while(file.getline(templine, 256))
     {
-        trimWhitespace(line);
+        trimWhitespace(templine);
 
-        if(strncmp(line,"INITIAL_ENERGY:",15)==0)
+        if(strncmp(templine,"INITIAL_ENERGY:",15)==0)
         {   
-            energy=atoi(line+15);
+            energy=atoi(templine+15);
             if(energy<0||energy>MAX_ENERGY)
             return false;
         }
-        else if(strncmp(line,"INITIAL_TIME:",13)==0)
+        else if(strncmp(templine,"INITIAL_TIME:",13)==0)
         {
-            time=atoi(line+13);
+            time=atoi(templine+13);
             if(time<0||time>MAX_TIME)
                 return false;
         }
-        else if(strncmp(line,"INITIAL_SCORE:",14)==0)
-         {   score=atoi(line+14);
+        else if(strncmp(templine,"INITIAL_SCORE:",14)==0)
+         {   score=atoi(templine+14);
             if(score<0)
                 return false;
         }
