@@ -480,7 +480,7 @@ void runSimulation(int &playerFloor, int &playerRoom,
             cout << "OUT OF ENERGY OR TIME" << endl;
         }
 
-        if (objectives[OBJ_TRAIN_KEY] && objectives[OBJ_PASSENGER_RESCUED] && objectives[OBJ_CAT_SECURED] && objectives[OBJ_FUSE_INSTALLED] && playerFloor == 5 && playerRoom == 2)
+        if (!objectives[OBJ_MISSION_FAILED] && objectives[OBJ_TRAIN_KEY] && objectives[OBJ_PASSENGER_RESCUED] && objectives[OBJ_CAT_SECURED] && objectives[OBJ_FUSE_INSTALLED] && playerFloor == 5 && playerRoom == 2)
         {
             objectives[OBJ_TRAIN_PREPARED] = true;
             applyScoreDelta(score, SCORE_PREPARE_TRAIN);
