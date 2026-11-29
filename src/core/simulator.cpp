@@ -102,7 +102,7 @@ bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom, in
 
     if (itemSymbol != ENT_MASTER_KEY && itemSymbol != ENT_FUSE && itemSymbol != ENT_LIFT_PASS && itemSymbol != ENT_CAT_CARRIER && itemSymbol != ENT_CABINET_TRAIN_KEY && itemSymbol != ENT_ENERGY_PACK && itemSymbol != ENT_EMERGENCY_TOOLKIT && itemSymbol != ENT_OBSERVATION_TOKEN && itemSymbol != ENT_MEDICAL_KIT && itemSymbol != ENT_EMERGENCY_CARD)
         return false;
-    if(itemSymbol==ENT_CABINET_TRAIN_KEY && !objectives[OBJ_CABINET_UNLOCKED])
+    if (itemSymbol == ENT_CABINET_TRAIN_KEY && !objectives[OBJ_CABINET_UNLOCKED])
         return false;
 
     int foundIndex = -1;
@@ -257,7 +257,7 @@ bool handleUnlockCabinetCommand(const char *code, int currentFloor, int currentR
 
     if (!verifyCabinetCode(code, objectives))
         return false;
-    
+
     bool keyinroom = false;
     for (int i = 0; i < entityCount; i++)
     {
@@ -266,15 +266,13 @@ bool handleUnlockCabinetCommand(const char *code, int currentFloor, int currentR
             keyinroom = true;
         }
     }
-    if(!keyinroom)
-        {
-            if(entityCount >= MAX_ENTITIES_PER_ROOM)
-                return false;
-            roomEntities[currentFloor - 1][currentRoom - 1][entityCount] = ENT_CABINET_TRAIN_KEY;
-            entityCount++;
-
-
-        }
+    if (!keyinroom)
+    {
+        if (entityCount >= MAX_ENTITIES_PER_ROOM)
+            return false;
+        roomEntities[currentFloor - 1][currentRoom - 1][entityCount] = ENT_CABINET_TRAIN_KEY;
+        entityCount++;
+    }
 
     objectives[OBJ_CABINET_UNLOCKED] = true;
     applyScoreDelta(score, SCORE_CABINET_UNLOCK);
@@ -306,7 +304,16 @@ void runSimulation(int &playerFloor, int &playerRoom,
 {
     int startingfloor, startingroom;
     cout << "Enter starting floor (1-5) and starting room (1-4)" << endl;
-    cin >> startingfloor >> startingroom;
+    if (!(cin >> startingfloor >> startingroom))
+    {
+        if (cin.eof())
+            return;
+
+        cin.clear();
+        cin.ignore(1000, '\n');
+        cout << "Invalid input" << endl;
+        return;
+    }
 
     if (validateStartingRoom(startingfloor, startingroom, horizontalConn))
     {
@@ -348,7 +355,7 @@ void runSimulation(int &playerFloor, int &playerRoom,
 
         cin >> choice;
 
-        if (choice!="1"&&choice!="2"&&choice!="3"&&choice!="4"&&choice!="5"&&choice!="6"&&choice!="7"&&choice!="8")
+        if (choice != "1" && choice != "2" && choice != "3" && choice != "4" && choice != "5" && choice != "6" && choice != "7" && choice != "8")
         {
             cout << "invalid choice" << endl;
             continue;
@@ -359,20 +366,32 @@ void runSimulation(int &playerFloor, int &playerRoom,
             int targetFloor, targetRoom;
             cout << "Enter target floor (1-5) and room (1-4)" << endl;
 
-            cin >> targetFloor >> targetRoom;
-
-            bool lift2operational;
-
-            lift2operational = (objectives[OBJ_LIFT2_ACTIVE]);
-
-            if (handleMoveCommand(targetFloor, targetRoom, playerFloor, playerRoom, energy, time, horizontalConn, inventory, inventoryCount, emergencyTripsLeft, lift2operational))
+            if (!(cin >> targetFloor >> targetRoom))
             {
-                cout << "player moved to floor" << playerFloor << "Room" << playerRoom << endl;
+                if (cin.eof())
+                    return;
+
+                cin.clear();
+                cin.ignore(1000, '\n');
+                cout << "Invalid input" << endl;
             }
 
             else
             {
-                cout << "movement failed" << endl;
+
+                bool lift2operational;
+
+                lift2operational = (objectives[OBJ_LIFT2_ACTIVE]);
+
+                if (handleMoveCommand(targetFloor, targetRoom, playerFloor, playerRoom, energy, time, horizontalConn, inventory, inventoryCount, emergencyTripsLeft, lift2operational))
+                {
+                    cout << "player moved to floor" << playerFloor << "Room" << playerRoom << endl;
+                }
+
+                else
+                {
+                    cout << "movement failed" << endl;
+                }
             }
         }
 
@@ -394,11 +413,11 @@ void runSimulation(int &playerFloor, int &playerRoom,
             cin >> itemsymbol;
 
             if (handleCollectCommand(itemsymbol, playerFloor, playerRoom, energy, time, score, roomEntities, entityCounts[playerFloor - 1][playerRoom - 1], inventory, inventoryCount, objectives))
-               { cout << "item collected" << endl;
-                if(itemsymbol==ENT_EMERGENCY_CARD)
-                emergencyTripsLeft=3;
-               
-              }
+            {
+                cout << "item collected" << endl;
+                if (itemsymbol == ENT_EMERGENCY_CARD)
+                    emergencyTripsLeft = 3;
+            }
 
             else
                 cout << "item not collected" << endl;
