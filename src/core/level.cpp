@@ -99,6 +99,8 @@ bool loadBuildingMap(const char* filename,char horizontalConn[NUM_FLOORS][ROOMS_
                                     {
                                         if(templine[j]=='F')
                                             break;
+                                        if(templine[j]=='L' && templine[j+1]=='1')
+                                            break;
                                         if(templine[j]=='D'||templine[j]=='W'||templine[j]=='L'||templine[j]=='#')
                                         {    
                                          connection=templine[j];  
