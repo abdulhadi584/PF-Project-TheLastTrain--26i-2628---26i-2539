@@ -10,7 +10,7 @@ bool handleMoveCommand(int targetFloor, int targetRoom,int& currentFloor, int& c
      int inventoryCount,int& emergencyTripsLeft, bool lift2Operational)
      {
         if (targetFloor>NUM_FLOORS||targetFloor<1|| currentFloor>NUM_FLOORS||currentFloor<1 ||targetRoom>ROOMS_PER_FLOOR||targetRoom<1||currentRoom>ROOMS_PER_FLOOR||currentRoom<1||
-        energy<0||energy>100||time<0||time>100||inventoryCount<0||inventoryCount>MAX_INVENTORY_CAPACITY||emergencyTripsLeft<0||emergencyTripsLeft>3)
+        energy<0||energy>MAX_ENERGY||time<0||time>MAX_TIME||inventoryCount<0||inventoryCount>MAX_INVENTORY_CAPACITY||emergencyTripsLeft<0||emergencyTripsLeft>3)
         return false;
 
         if(targetFloor==currentFloor&&targetRoom==currentRoom)
@@ -52,10 +52,12 @@ bool handleMoveCommand(int targetFloor, int targetRoom,int& currentFloor, int& c
 
        }
 
-       bool handleInspectCommand(int currentFloor, int currentRoom,int& energy, int& time,const char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],
+
+
+bool handleInspectCommand(int currentFloor, int currentRoom,int& energy, int& time,const char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],
 int entityCount,bool objectives[NUM_OBJECTIVES], int& score)
 {
-if (currentFloor>NUM_FLOORS||currentFloor<1||currentRoom>ROOMS_PER_FLOOR||currentRoom<1||energy<0||energy>100||time<0||time>100||entityCount<0||entityCount>MAX_ENTITIES_PER_ROOM)
+if (currentFloor>NUM_FLOORS||currentFloor<1||currentRoom>ROOMS_PER_FLOOR||currentRoom<1||energy<0||energy>MAX_ENERGY||time<0||time>MAX_TIME||entityCount<0||entityCount>MAX_ENTITIES_PER_ROOM)
 return false;
 char entity;
 
@@ -88,3 +90,34 @@ char entity;
     return true;
   
 }
+
+bool handleCollectCommand(char itemSymbol,int currentFloor,int currentRoom,int& energy,int& time,int& score,
+    char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],int& entityCount,char inventory[MAX_INVENTORY_CAPACITY],int& inventoryCount,bool objectives[NUM_OBJECTIVES])
+    {
+        if(currentFloor>NUM_FLOORS||currentFloor<1||currentRoom>ROOMS_PER_FLOOR||currentRoom<1||energy<0||energy>MAX_ENERGY||time<0||time>MAX_TIME||entityCount<0||entityCount>MAX_ENTITIES_PER_ROOM||inventoryCount<0||inventoryCount>MAX_INVENTORY_CAPACITY)
+        return false;
+        bool found=false;
+        for(int i=0;i<entityCount;i++)
+        {
+            if(roomEntities[currentFloor-1][currentRoom-1][i]==itemSymbol)
+            found=true;
+        }
+        if (!found)
+        return false;
+        if(inventoryCount>=MAX_INVENTORY_CAPACITY)
+        return false;
+        inventory[inventoryCount]=itemSymbol;
+        inventoryCount++;
+        int foundIndex=-1;
+        bool found=false;
+        if (roomEntities[currentFloor-1][currentRoom-1][i]==itemSymbol)
+        {
+            found=true;
+            foundIndex=i;
+        }
+        for (int i=foundIndex;i<entityCount-1;i++)
+        {
+        roomEntities[currentFloor - 1][currentRoom - 1][i] =
+        roomEntities[currentFloor - 1][currentRoom - 1][i + 1];
+        }
+        entityCount--;
