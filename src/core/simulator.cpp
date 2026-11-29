@@ -277,8 +277,6 @@ bool handleUnlockCabinetCommand(const char *code, int currentFloor, int currentR
     objectives[OBJ_CABINET_UNLOCKED] = true;
     applyScoreDelta(score, SCORE_CABINET_UNLOCK);
 
-    roomEntities[currentFloor - 1][currentRoom - 1][entityCount] = ENT_CABINET_TRAIN_KEY;
-    entityCount++;
     return true;
 }
 
