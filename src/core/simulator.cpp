@@ -377,7 +377,11 @@ void runSimulation(int &playerFloor, int &playerRoom,
             cin >> itemsymbol;
 
             if (handleCollectCommand(itemsymbol, playerFloor, playerRoom, energy, time, score, roomEntities, entityCounts[playerFloor - 1][playerRoom - 1], inventory, inventoryCount, objectives))
-                cout << "item collected" << endl;
+               { cout << "item collected" << endl;
+                if(itemsymbol==ENT_EMERGENCY_CARD)
+                emergencyTripsLeft=3;
+               
+              }
 
             else
                 cout << "item not collected" << endl;
