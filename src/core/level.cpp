@@ -41,18 +41,18 @@ bool loadBuildingMap(const char* filename,char horizontalConn[NUM_FLOORS][ROOMS_
                         
             }
 
-            char line[256];
+            char templine[256];
             int currentFloor = -1;
-            while(file.getline(line,256))
+            while(file.getline(templine,256))
             {
-                if(strstr(line,"F1-R")!=nullptr || strstr(line,"F2-R")!=nullptr || strstr(line,"F3-R")!=nullptr || strstr(line,"F4-R")!=nullptr || strstr(line,"F5-R")!=nullptr)
+                if(strstr(templine,"F1-R")!=nullptr || strstr(templine,"F2-R")!=nullptr || strstr(templine,"F3-R")!=nullptr || strstr(templine,"F4-R")!=nullptr || strstr(templine,"F5-R")!=nullptr)
                 {
-                    for(int i=0;line[i]!='\0';i++)
+                    for(int i=0;templine[i]!='\0';i++)
                     {
-                        if(strlen(line)-i>=5 &&(line[i]=='F')&&(line[i+1]>='1' && line[i+1]<='5')&&(line[i+2]=='-')&&(line[i+3]=='R')&&(line[i+4]>='1' && line[i+4]<='4'))
+                        if(strlen(templine)-i>=5 &&(templine[i]=='F')&&(templine[i+1]>='1' && templine[i+1]<='5')&&(templine[i+2]=='-')&&(templine[i+3]=='R')&&(templine[i+4]>='1' && templine[i+4]<='4'))
                         {
                             int floor=0,room=0;
-                                switch(line[i+1])
+                                switch(templine[i+1])
                                 {
                                     case '1':
                                     floor=0;
@@ -74,7 +74,7 @@ bool loadBuildingMap(const char* filename,char horizontalConn[NUM_FLOORS][ROOMS_
                                         
                                 }
                             currentFloor=floor;
-                            switch(line[i+4])
+                            switch(templine[i+4])
                             {
                                 case '1':
                                 room=0;
@@ -92,13 +92,13 @@ bool loadBuildingMap(const char* filename,char horizontalConn[NUM_FLOORS][ROOMS_
                                 return false;
                             }  
                             char connection = CONN_NONE;
-                                for(int j=i+5;line[j]!='\0';j++)
+                                for(int j=i+5;templine[j]!='\0';j++)
                                     {
-                                        if(line[j]=='F')
+                                        if(templine[j]=='F')
                                             break;
-                                        if(line[j]=='D'||line[j]=='W'||line[j]=='L'||line[j]=='#')
+                                        if(templine[j]=='D'||templine[j]=='W'||templine[j]=='L'||templine[j]=='#')
                                         {    
-                                         connection=line[j];  
+                                         connection=templine[j];  
                                          break;  
                                         } 
                                     }   
