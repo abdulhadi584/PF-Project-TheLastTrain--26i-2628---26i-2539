@@ -1,18 +1,18 @@
-score is0
-remaining energy is100
-remaining tine is50
+score is110
+remaining energy is77
+remaining tine is49
 master key not collected
 clue 4 not found
 clue 2 not found
-clue 7 not found
+clue 7 found
 cabinet not unlocked
 train key not acquired
 fuse not collected
 fuse not installed
 lift pass not collected
 lift 2 not active
-passenger not rescued
-cat carrier not collected
+passenger rescued
+cat carrier collected
 cat not secured
 train not prepared and boarded
 mission not won
